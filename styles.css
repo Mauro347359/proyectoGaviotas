@@ -265,14 +265,13 @@ h3{
 
 #galeria .descripcion{
     display: flex;
-    flex-wrap: wrap;
     padding: 20px;
 }
 
 #galeria .img-grande{
     width: 50%;
     min-width: 280px;
-    flex: 1 1 280px;
+    
 }
 
 #galeria .img-grande img{
