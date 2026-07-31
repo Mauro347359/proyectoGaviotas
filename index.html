@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Las Gaviotas es un lugar de descanso y recreación ubicado en la costa, 
+    ofreciendo una experiencia única para los visitantes.">
+    <title>Las Gaviotas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <figure>
+            <img src="img/logo.png" alt="Logo de Las Gaviotas">
+        </figure>
+
+        <button id="btnMenu" class="btn-hamburguesa" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navPrincipal">
+            <ul>
+                <li><a href="#home" data-target="home">Inicio</a></li>
+                <li><a href="#habitaciones" data-target="habitaciones">Habitaciones</a></li>
+                <li><a href="#galeria" data-target="galeria">Galería</a></li>
+                <li><a href="#reservar" data-target="reservar">Reservar</a></li>
+                <li><a href="#opiniones" data-target="opiniones">Opiniones</a></li>
+                <li><a href="#nosotros" data-target="nosotros">Nosotros</a></li>
+                <li><a href="#lista" data-target="lista" style="display:none" id="btnLista">Lista de Solicitudes</a></li>
+                <!--Agregar servicios y coodidades-->
+                <li><a href="#login" data-target="login" class="boton">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!--seccion principal-->
+    <main>
+        <div class="fondo-negro">
+
+            <section class="page" id="home">
+
+                <h1>Bienvenidos a Las Gaviotas</h1>
+                <p>Un lugar de descanso y recreación en la costa.</p>
+
+            </section>
+            <!-- Inicio de sesion -->
+            <section class="page" id="login">
+                <form id="formLogin">
+                    <div>
+                        <label>Usuario</label>
+                        <input type="text" id="txtUsuario">
+                    </div>
+                    <div>
+                        <label>Password</label>
+                        <input type="password" id="txtPassword">
+                    </div>
+                    <div class="mensaje" id="mensajeLogin" style="display:none"></div>
+                    <input type="button" id="btnLogin" value="Iniciar Sesion">
+                </form>
+            </section>
+
+            <!--seccion habitaciones
+            mostrarDetalle es una funcion que hay que desarrollar-->
+
+            <section class="page" id="habitaciones">
+
+                <!-- LAS 4 HABITACIONES-->
+                <h2>Nuestras Habitaciones</h2>
+                <p>Ofrecemos una variedad de habitaciones cómodas y bien equipadas para su estancia.</p>
+                <div id="habitaciones-container">
+
+                    <article class="habitacion">
+                        <figure>
+                            <img src="img/estandar.jpg" alt="Habitación Estándar">
+                        </figure>
+                        <div>
+                            <h3>Habitación Estándar</h3>
+                            <p><strong>Descripcion: </strong>La habitación estándar ofrece una cama cómoda, baño
+                                privado, y
+                                todas
+                                las comodidades necesarias para
+                                una estancia agradable. Ideal para viajeros que buscan confort a un precio accesible.
+                            </p>
+                            <p><strong>Capacidad Maxima:</strong> 1, 2, 3, 4 personas</p>
+                            <p><strong>Precio:</strong> $100 por noche</p>
+                            <p><strong>Servicios:</strong></p>
+                            <ul>
+                                <li>Wi-Fi gratuito</li>
+                                <li>TV por cable</li>
+                                <li>Aire acondicionado</li>
+                                <li>Room service</li>
+                                <li>Caja fuerte</li>
+                                <li>Piscina</li>
+                                <li>Estacionamiento</li>
+                                <li>Desayuno y almuerzo incluidos</li>
+                            </ul>
+
+                            <button onclick="solicitarReserva('estandar')" class="boton">Solicitar reserva</button>
+                        </div>
+                    </article>
+
+                    <article class="habitacion">
+                        <figure>
+                            <img src="img/premium.jpg" alt="Habitación Premium">
+                        </figure>
+                        <div>
+                            <h3>Habitación Premium</h3>
+                            <p><strong>Descripcion: </strong>La habitación premium ofrece un espacio más amplio, con una
+                                cama
+                                king size, baño privado con
+                                jacuzzi, y todas las comodidades necesarias para una estancia lujosa. Ideal para parejas
+                                o
+                                viajeros que buscan una experiencia superior.</p>
+                            <p><strong>Capacidad Maxima:</strong> 1, 2, 3, 4 personas</p>
+                            <p><strong>Precio:</strong> $110 por noche</p>
+                            <p><strong>Servicios:</strong></p>
+                            <ul>
+                                <li>Wi-Fi gratuito</li>
+                                <li>TV por cable</li>
+                                <li>Aire acondicionado</li>
+                                <li>Room service</li>
+                                <li>Caja fuerte</li>
+                                <li>Piscina</li>
+                                <li>Estacionamiento</li>
+                                <li>Desayuno y almuerzo incluidos</li>
+
+                            </ul>
+                            <button onclick="solicitarReserva('premium')" class="boton">Solicitar reserva</button>
+
+                        </div>
+
+                    </article>
+
+                    <article class="habitacion">
+                        <figure>
+                            <img src="img/luxury.jpg" alt="Habitación Luxury">
+                        </figure>
+                        <div>
+                            <h3>Habitación Luxury</h3>
+                            <p><strong>Descripcion: </strong>La habitación luxury ofrece un ambiente elegante y
+                                sofisticado,
+                                con una cama king size, baño privado con
+                                jacuzzi, y todas las comodidades necesarias para una estancia de lujo. Ideal para
+                                viajeros que
+                                buscan una experiencia exclusiva.</p>
+                            <p><strong>Capacidad Maxima:</strong> 1, 2, 3, 4 personas</p>
+                            <p><strong>Precio:</strong> $120 por noche</p>
+                            <p><strong>Servicios:</strong></p>
+                            <ul>
+                                <li>Wi-Fi gratuito</li>
+                                <li>TV por cable</li>
+                                <li>Aire acondicionado</li>
+                                <li>Room service</li>
+                                <li>Caja fuerte</li>
+                                <li>Piscina</li>
+                                <li>Estacionamiento</li>
+                                <li>Desayuno y almuerzo incluidos</li>
+                            </ul>
+                            <button onclick="solicitarReserva('luxury')" class="boton">Solicitar reserva</button>
+
+                        </div>
+                    </article>
+
+                    <article class="habitacion">
+                        <figure>
+                            <img src="img/presidencial.jpg" alt="Suite Presidencial">
+                        </figure>
+                        <div>
+                            <h3>Suite Presidencial</h3>
+                            <p><strong>Descripcion: </strong>La suite presidencial ofrece un ambiente lujoso y
+                                exclusivo, con
+                                una
+                                cama king size, baño privado con
+                                jacuzzi, sala de estar, y todas las comodidades necesarias para una estancia
+                                inolvidable. Ideal
+                                para viajeros que buscan una experiencia de lujo total.</p>
+                            <p><strong>Capacidad Maxima:</strong> 1, 2, 3, 4 personas</p>
+                            <p><strong>Precio:</strong> $150 por noche</p>
+                            <p><strong>Servicios:</strong></p>
+                            <ul>
+                                <li>Wi-Fi gratuito</li>
+                                <li>TV por cable</li>
+                                <li>Aire acondicionado</li>
+                                <li>Room service</li>
+                                <li>Caja fuerte</li>
+                                <li>Piscina</li>
+                                <li>Estacionamiento</li>
+                                <li>Desayuno y almuerzo incluidos</li>
+                            </ul>
+
+                            <button onclick="solicitarReserva('presidencial')" class="boton">Solicitar reserva</button>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!--seccion galeria de imagenes-->
+
+            <section class="page" id="galeria">
+
+                <div class="descripcion">
+                    <article class="descripcion-galeria">
+                        <h2>Conoce nuestras instalaciones</h2>
+
+                        <p>Nustras instalaciones están diseñadas para ofrecerte una experiencia única y confortable.
+                            Disfruta de
+                            la
+                            belleza de nuestro entorno y de la comodidad de nuestras habitaciones.</p>
+                        <button onclick="solicitarReserva('')">Solicitar reserva</button>
+                    </article>
+
+                    <figure class="img-grande">
+                        <img src="img/imgGrande.jpg" alt="Imagen de la Galería" class="imagen-radius ">
+                    </figure>
+                </div>
+
+                <article class="img-chicas">
+                    <h3>Galeria de imagenes</h3>
+                    <div>
+                        <img src="img/imgChica.jpg" alt="Imagen de la Galería" class="imagen-radius">
+
+                        <img src="img/imgChica2.jpg" alt="Imagen de la Galería" class="imagen-radius">
+
+                        <img src="img/imgChica3.jpg" alt="Imagen de la Galería" class="imagen-radius">
+
+                        <img src="img/imgChica4.jpg" alt="Imagen de la Galería" class="imagen-radius">
+
+                        <img src="img/imgChica5.jpg" alt="Imagen de la Galería" class="imagen-radius">
+
+                        <img src="img/imgChica6.jpg" alt="Imagen de la Galería" class="imagen-radius">
+                    </div>
+                </article>
+
+            </section>
+
+            <!--seccion reservas-->
+
+            <section class="page" id="reservar">
+                <div class="contenedorReserva">
+                    <form id="formReserva">
+
+                        <h1>Solicitud de Reserva</h1>
+
+                        <div class="columna">
+
+                            <div>
+                                <label>Nombre Completo</label>
+                                <input type="text" id="txtNombre">
+                            </div>
+
+                            <div>
+                                <label>Email</label>
+                                <input type="email" id="txtEmail">
+                            </div>
+
+                            <div>
+                                <label>Teléfono</label>
+                                <input type="tel" id="txtTelefono">
+                            </div>
+
+                            <div class="fila">
+
+                                <div>
+                                    <label>Tipo de habitación</label>
+                                    <select id="slcTipoHabitacion">
+                                        <option value="" disabled selected>Seleccione tipo de habitacion</option>
+                                        <option value="1">Standard</option>
+                                        <option value="2">Premium</option>
+                                        <option value="3">Luxury</option>
+                                        <option value="4">Presidencial</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label>Cantidad de huéspedes</label>
+                                    <select id="slcCantHuespedes">
+                                        <option value="" disabled selected>Seleccione cantidad de huespedes</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="columna">
+
+                            <div class="fila">
+
+                                <div>
+                                    <label>Fecha desde</label>
+                                    <input type="date" id="fechaDesde">
+                                </div>
+
+                                <div>
+                                    <label>Fecha hasta</label>
+                                    <input type="date" id="fechaHasta">
+                                </div>
+
+                            </div>
+
+                            <div>
+                                <label>Seleccione servicios adicionales</label>
+                                <select id="slcServicios">
+                                    <option>Sesión de spa</option>
+                                    <option>Desayuno</option>
+                                    <option>Traslado</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Comentarios</label>
+                                <textarea id="txtComentarios"></textarea>
+                            </div>
+
+                        </div>
+
+                        <input type="button" id="btnReservar" class="boton" value="Solicitar reserva">
+
+                        <div class="mensaje" id="mensajeReserva" style="display:none"></div>
+
+                    </form>
+                </div>
+            </section>
+
+            <!-- seccion lista reservas -->
+            <section class="page" id="lista">
+                <h1>Lista de Reservas</h1>
+                <div class="tabla-container">
+                    <table id="listaReservas">
+
+
+                    </table>
+                </div>
+            </section>
+
+            <!--seccion opiniones-->
+            <section class="page" id="opiniones">
+                <div id="listaOpiniones">
+
+                </div>
+            </section>
+
+            <!--seccion info de contacto y ubicacion de hotel-->
+
+
+            <section class="page" id="nosotros">
+
+                <div>
+                    <h2>Ubicacio y Contacto</h2>
+                    <div id="mapa">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.267703442417!2d-35.0509984!3d-6.228393899999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7b28fe89532d789%3A0x8ad083e40d4845d9!2sHotel%20Pipa%20Atl%C3%A2ntico!5e0!3m2!1ses-419!2suy!4v1785118315500!5m2!1ses-419!2suy"
+                            allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+
+                    <p><strong>Telefono:</strong>+598 99 123 456</p>
+                    <p><strong>Email:</strong>contacto@lasgaviotas.com</p>
+                    <p><strong>Horario de atencion:</strong> Resepcion abierta las 24hs del dia</p>
+                    <p><strong>Direccion:</strong> Calle de la Playa, Ciudad Costera, País</p>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!--FOOTER-->
+    <footer>
+        <div class="info-contacto">
+            <figure>
+                <img src="img/logo.png" alt="Logo de Las Gaviotas">
+            </figure>
+            <div class="infoFooter">
+                <p>© 2024 Las Gaviotas. Todos los derechos reservados.</p>
+                <p>Dirección: Calle de la Playa, Ciudad Costera, País | Teléfono: +123 456 7890 | Email:
+                    info@lasgaviotas.com </p>
+
+            </div>
+            <div class="redes">
+                <p>Síguenos en redes sociales:</p>
+                <a href="https://www.instagram.com" target="_blank"><img src="./img/instagram.png" alt="instagram"></a>
+                <a href="https://www.twitter.com" target="_blank"><img src="./img/twitter.png " alt="twitter"></a>
+                <a href="https://facebook.com" target="_blank"><img src="./img/facebook.png" alt="facebook"></a>
+            </div>
+        </div>
+
+        <div class="enlaces">
+
+            <p>Enlaces de interés</p>
+            <a href="#home">Inicio</a>
+            <a href="#habitaciones">Habitaciones</a>
+            <a href="#galeria">Galería</a>
+            <a href="#reservar">Reservar</a>
+            <a href="#opiniones">Opiniones</a>
+            <a href="#nosotros">Nosotros</a>
+
+        </div>
+    </footer>
+    <script src="src/app.js"></script>
+    <script src="src/core/reservas.js"></script>
+</body>
+
+</html>
