@@ -82,6 +82,11 @@ function solicitarReserva()
 function listaReservas()
 {
     let lista = obtenerReservas();
+    if (lista.length <= 0){
+        mostrarMensaje("No hay solicitudes actualmente", "#mensajeLista")
+        return;
+    }
+    
     let tablaReservas = document.querySelector("#listaReservas");
     console.log("esto se ejecuta");
     let table = `
@@ -143,14 +148,12 @@ function generarEstrellas(cantidad)
     return llenas + vacias;
 } 
 
-
-
 function login()
 {
     
     let user = document.querySelector("#txtUsuario").value;
     let password = document.querySelector("#txtPassword").value;
-    if(user === "admin" && password === "admin1234")
+    if(user === "admin" && password === "hotel")
     {
         mostrarMensaje("Inicio de sesion correcto. ", "#mensajeLogin");
         document.querySelector("#btnLista").style.display = "block";

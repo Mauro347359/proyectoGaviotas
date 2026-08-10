@@ -312,9 +312,12 @@
                             <div>
                                 <label>Seleccione servicios adicionales</label>
                                 <select id="slcServicios">
-                                    <option>Sesión de spa</option>
-                                    <option>Desayuno</option>
-                                    <option>Traslado</option>
+                                    <option value="">Seleccione</option>
+                                    <option value="1">Sesión de spa</option>
+                                    <option value="2">Desayuno</option>
+                                    <option value="3">Almuerzo</option>
+                                    <option value="4">Desayuno y Almuerzo</option>
+                                    <option value="5">Traslado</option>
                                 </select>
                             </div>
 
@@ -325,7 +328,7 @@
 
                         </div>
 
-                        <input type="button" id="btnReservar" class="boton" value="Solicitar reserva">
+                        <input type="button" id="btnReservar" class="boton"  value="Solicitar reserva">
 
                         <div class="mensaje" id="mensajeReserva" style="display:none"></div>
 
@@ -341,6 +344,7 @@
 
 
                     </table>
+                     <div class="mensaje" id="mensajeLista" style="display:none"></div>
                 </div>
             </section>
 
