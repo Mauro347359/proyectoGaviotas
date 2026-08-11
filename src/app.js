@@ -47,7 +47,7 @@ function ocultarTodo()
 
 function navegar()
 {
-    let enlaces = document.querySelectorAll("nav a");
+    let enlaces = document.querySelectorAll("nav a, .enlaces a");
     for(let i = 0; i < enlaces.length; i++)
     {
         enlaces[i].addEventListener("click", function(e)
